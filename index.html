@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="manifest" href="/manifest.json">
+
+  <style>
+    /* Background overlay */
+    #popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    /* Popup box */
+    #telegram-popup {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      max-width: 300px;
+      animation: slideUp 0.5s ease forwards;
+    }
+
+    #telegram-popup h2 {
+      margin-bottom: 10px;
+    }
+
+    #telegram-popup p {
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    #telegram-popup a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #229ED9; /* Telegram blue */
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    #close-btn {
+      margin-top: 10px;
+      display: inline-block;
+      font-size: 13px;
+      color: #888;
+      cursor: pointer;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideUp {
+      from {transform: translateY(30px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Popup HTML -->
+<div id="popup-overlay" style="display:none;">
+  <div id="telegram-popup">
+    <h2>Join Our Telegram!</h2>
+    <p>Get instant updates and exclusive content. 👇</p>
+
+    <a href="https://t.me/RimuruCHK" target="_blank">
+      Join Now
+    </a>
+
+    <div id="close-btn">No thanks</div>
+  </div>
+</div>
+
+<script>
+  const popup = document.getElementById('popup-overlay');
+  const closeBtn = document.getElementById('close-btn');
+
+  // ===== SHOW ONCE EVERY 24 HOURS =====
+  const lastShown = localStorage.getItem('telegramPopupTime');
+  const now = Date.now();
+
+  // 24 hours = 86400000 ms
+  if (!lastShown || (now - lastShown > 86400000)) {
+    popup.style.display = 'flex';
+
+    // save current time
+    localStorage.setItem('telegramPopupTime', now);
+  }
+
+  // close popup
+  closeBtn.onclick = function () {
+    popup.style.display = 'none';
+  };
+</script>
+
+</body>
+</html>
+
+
+<audio id="kudasai" src="click.wav" type="audio/wav">
+   Your browser does not support the audio element.
+</audio>
+<audio id="gensound" src="click.wav" type="audio/wav">
+   Your browser does not support the audio element.
+</audio>
+<script
+   language=javascript>document.write(unescape('%3C!doctype%20html%3E%0A%3Chtml%20lang%3D%22en%22%3E%0A%0A%3Chead%3E%0A%20%20%20%20%3Cmeta%20charset%3D%22utf-8%22%20%2F%3E%0A%20%20%20%20%3Cmeta%20name%3D%22viewport%22%20content%3D%22width%3Ddevice-width%2Cinitial-scale%3D1%22%20%2F%3E%0A%20%20%20%20%3Cmeta%20name%3D%22description%22%20content%3D%22Best%20CC%20Generator%20for%20multiple%20BINS%2C%20%20Generates%20Multiple%20Bins%20at%20once%22%20%2F%3E%0A%20%20%20%20%3Clink%20rel%3D%22shortcut%20icon%22%20href%3D%22%2Ffavicon.ico%22%20%2F%3E%0A%20%20%20%20%3Ctitle%3EMULTI%20BIN%20CC%20GENERATOR%20-%20PROJECT%20RIMURU%3C%2Ftitle%3E%0A%20%20%20%20%3Clink%20href%3D%22.%2Fstatic%2Fcss%2Fmain.08c7dbcb.css%22%20rel%3D%22stylesheet%22%3E%0A%3C%2Fhead%3E%0A%0A%3Cbody%3E%3Cnoscript%3EYou%20need%20to%20enable%20JavaScript%20to%20run%20this%20app.%3C%2Fnoscript%3E%0A%20%20%20%20%3Cdiv%20id%3D%22root%22%3E%3C%2Fdiv%3E%0A%20%20%20%20%3Cscript%20defer%3D%22defer%22%20src%3D%22.%2Fstatic%2Fjs%2Fmain.1cec9af4.js%22%3E%3C%2Fscript%3E%0A%3C%2Fbody%3E%0A%0A%3C%2Fhtml%3E'))</script>
+
+
